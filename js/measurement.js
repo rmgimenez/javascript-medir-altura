@@ -13,7 +13,7 @@ export function onModeChange() {
     onResetTwoTap();
   }
 
-  updateUI();
+  calculateHeight();
 }
 
 export function changeDistance(delta) {
