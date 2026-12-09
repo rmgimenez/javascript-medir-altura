@@ -1,8 +1,9 @@
 import { state, els } from './state.js';
+import { trigHeight } from './measure.js';
 
 function computeRawHeight() {
-  var rad = (state.angle * Math.PI) / 180;
-  return Math.tan(rad) * state.distance;
+  // Altura medida antes da calibração: altura da câmera + trigonometria.
+  return state.cameraHeight + trigHeight(state.angle, state.distance);
 }
 
 export function loadCalibration() {

@@ -1,5 +1,14 @@
 import { state, els } from './state.js';
 import { calculateHeight } from './measurement.js';
+import { createAngleSmoother } from './measure.js';
+
+// Média móvel das últimas leituras do giroscópio: estabiliza o ângulo
+// e a altura exibida quando a mão treme um pouco.
+var angleSmoother = createAngleSmoother();
+
+export function resetAngleSmoother() {
+  angleSmoother.reset();
+}
 
 function showCameraFallback(message) {
   var box = document.getElementById('cameraFallback');
@@ -86,7 +95,9 @@ export function startGyroscope() {
 function onOrientationChange(event) {
   if (!event || event.beta === null) return;
 
-  state.rawAngle = Math.max(0, event.beta - 90);
+  // beta - 90: 0° com o celular na horizontal, 90° apontando para cima.
+  // A média móvel suaviza tremidas sem atrasar a resposta.
+  state.rawAngle = angleSmoother.push(event.beta - 90);
 
   if (state.mode === 'gyroscope') {
     state.angle = state.rawAngle;

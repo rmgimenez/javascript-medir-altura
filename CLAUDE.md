@@ -1,5 +1,11 @@
 # Claude Code — OpenCode Go (modelos MiniMax)
 
+> ⚠️ **Desatualizado desde 9 de dezembro de 2026:** a assinatura do OpenCode Go
+> foi cancelada, então o setup abaixo (endpoint `opencode.ai/zen/go` + modelos
+> MiniMax) não funciona mais como está. Para voltar ao Claude oficial, siga a
+> seção "Quer voltar pro Claude oficial" em Troubleshooting abaixo. Este arquivo
+> precisa de revisão para o provedor que for adotado no lugar.
+
 Este projeto está configurado pra usar o Claude Code apontando pro endpoint
 Anthropic-compatível do **OpenCode Go** (https://opencode.ai/zen/go/v1/messages),
 que serve os modelos **MiniMax M2.5 / M2.7 / M3** via o plano Go da OpenCode.

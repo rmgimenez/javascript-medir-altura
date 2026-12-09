@@ -1,6 +1,7 @@
 import { state, els } from './state.js';
 import { drawOverlay } from './overlay.js';
 import { updateCalibrationMeasured } from './calibration.js';
+import { computeHeight, trigHeight, twoTapAngle } from './measure.js';
 
 export function onModeChange() {
   state.mode = els.modeSelect.value;
@@ -28,8 +29,8 @@ export function onAngleSliderChange() {
 }
 
 function computeRawHeight() {
-  var rad = (state.angle * Math.PI) / 180;
-  return Math.tan(rad) * state.distance;
+  // Altura medida antes da calibração: altura da câmera + trigonometria.
+  return state.cameraHeight + trigHeight(state.angle, state.distance);
 }
 
 function getCurrentAngle() {
@@ -45,11 +46,16 @@ export function calculateHeight() {
       drawOverlay();
       return;
     }
-    var realAngle = state.twoTapTop - state.twoTapBase;
-    state.angle = Math.max(0, realAngle);
+    var realAngle = twoTapAngle(state.twoTapBase, state.twoTapTop);
+    state.angle = realAngle;
   }
 
-  state.height = computeRawHeight() * state.calibrationFactor;
+  state.height = computeHeight({
+    angleDeg: state.angle,
+    distance: state.distance,
+    cameraHeight: state.cameraHeight,
+    calibrationFactor: state.calibrationFactor,
+  });
 
   updateUI();
   drawOverlay();
