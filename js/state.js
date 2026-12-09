@@ -12,6 +12,10 @@ export const state = {
   twoTapTop: null,
   calibrationFactor: 1,
   calibrationKnownHeight: null,
+
+  // Altura da câmera em relação ao chão (m). Somada ao resultado
+  // em todos os modos; persistida em localStorage (js/cameraHeight.js).
+  cameraHeight: 1.6,
 };
 
 export const els = {};
@@ -43,4 +47,16 @@ export function cacheElements() {
   els.btnCapture = document.getElementById('btnCapture');
   els.gallery = document.getElementById('gallery');
   els.calibrationRow = document.getElementById('calibrationRow');
+  els.cameraHeightInput = document.getElementById('cameraHeightInput');
+  els.btnHistory = document.getElementById('btnHistory');
+  els.btnSaveMeasurement = document.getElementById('btnSaveMeasurement');
+  els.historyModal = document.getElementById('historyModal');
+  els.historyClose = document.getElementById('historyClose');
+  els.historyList = document.getElementById('historyList');
+  els.historyEmpty = document.getElementById('historyEmpty');
+  els.btnCopyResult = document.getElementById('btnCopyResult');
+  els.btnShareResult = document.getElementById('btnShareResult');
+  els.btnExportCSV = document.getElementById('btnExportCSV');
+  els.btnExportJSON = document.getElementById('btnExportJSON');
+  els.btnClearHistory = document.getElementById('btnClearHistory');
 }

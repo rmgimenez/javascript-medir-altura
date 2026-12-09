@@ -1,0 +1,14 @@
+{
+  "description": "Meça a altura de objetos usando a câmera do celular e o sensor de orientação (gyroscope).",
+  "devDependencies": {
+    "vitest": "^3.2.4"
+  },
+  "name": "javascript-medir-altura",
+  "private": true,
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "type": "module",
+  "version": "1.1.0"
+}

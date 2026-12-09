@@ -1,6 +1,6 @@
 // Versão é lida de ?v=AAAA-MM-DD ou cai para data de build.
 // Para forçar atualização, edite BUILD_VERSION abaixo e faça deploy.
-var BUILD_VERSION = '2026-06-23';
+var BUILD_VERSION = '2026-12-09';
 var CACHE = 'medir-altura-' + BUILD_VERSION;
 
 var URLS = [
@@ -15,9 +15,12 @@ var URLS = [
   './js/camera.js',
   './js/overlay.js',
   './js/measurement.js',
+  './js/measure.js',
+  './js/cameraHeight.js',
   './js/calibration.js',
   './js/storage.js',
-  './js/gallery.js'
+  './js/gallery.js',
+  './js/history.js'
 ];
 
 self.addEventListener('install', function (e) {

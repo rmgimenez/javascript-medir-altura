@@ -174,6 +174,95 @@ body {
   text-align: right;
 }
 
+#btnSaveMeasurement {
+  margin-top: 8px;
+}
+
+#cameraHeightRow {
+  margin-top: 6px;
+}
+
+#cameraHeightRow label {
+  font-size: 15px;
+}
+
+#cameraHeightInput {
+  width: 72px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: none;
+  background: #333;
+  color: white;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* Histórico de medições */
+.history-box {
+  max-width: 420px;
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+
+#historyList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #333;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.history-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-copy,
+.history-delete {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.history-copy {
+  background: #47f;
+}
+
+.history-delete {
+  background: #666;
+  font-size: 16px;
+  line-height: 1;
+  padding: 6px 9px;
+}
+
+.history-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-btn.danger {
+  background: #a33;
+}
+
+.modal-btn.danger:active {
+  background: #822;
+}
+
 #heightInfo {
   font-size: 28px;
   font-weight: bold;
