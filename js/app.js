@@ -110,7 +110,7 @@ function main() {
   onModeChange();
   updateCalibrationUI();
   renderGallery();
-  updateUI();
+  calculateHeight();
   registerSW();
 }
 
